@@ -1,0 +1,295 @@
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<!-- ANNOUNCEMENT-->
+<section class="announcements">
+    <div class="announcement-banner">
+        <h1>BARANGAY ANNOUNCEMENTS</h1>
+    </div>
+    
+    <div class="filter-buttons">
+        <button class="active">ALL</button>
+        <button>HAPPENING</button>
+        <button>UPCOMING</button>
+        <button>PREVIOUS</button>
+    </div>
+
+    <div class="announcement-container">
+        <!-- Card 1 -->
+        <div class="announcement-card">
+            <div class="image-placeholder"></div>
+            <div class="card-content">
+                <h3>MOBAI LIGINDS</h3>
+                <p>KAPOY NAKO</p>
+                <span class="date">15 OCT</span>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="announcement-card">
+            <div class="image-placeholder"></div>
+            <div class="card-content">
+                <h3>KAPOY</h3>
+                <p>UNDANGON TANI</p>
+                <span class="date">20 OCT</span>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="announcement-card">
+            <div class="image-placeholder"></div>
+            <div class="card-content">
+                <h3>TAMA NANI MERS?</h3>
+                <p>MAG HOME NAKO RON INIG HUMAN DIRI</p>
+                <span class="date">05 NOV</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="view-all-container">
+        <button class="view-all-btn">View All</button>
+    </div>
+</section>
+
+<style>
+    /* ANNOUNCEMENT */
+    .announcements {
+        padding: 0 20px 60px 20px;
+        background-color: #f8fafc;
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #1e293b;
+    }
+
+    .announcement-banner {
+        background-color: #198754;
+        margin-top: -24px;
+        margin-left: -20px;
+        margin-right: -20px;
+        border-radius: 0;
+        padding: 140px 20px 120px 20px;
+        margin-bottom: 3.5rem;
+        position: relative;
+        overflow: hidden;
+        background-image: url('/images/announcement.png');
+        background-size: cover;
+        background-position: center 35%;
+        background-blend-mode: multiply;
+        
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .announcements h1 {
+        text-align: center;
+        font-size: 4rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: white;
+        text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* FILTER BUTTONS */
+    .announcements .filter-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+    }
+
+        .announcements .filter-buttons button {
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            color: #475569;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+            .announcements .filter-buttons button:hover {
+                border-color: #198754;
+                color: #198754;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(25, 135, 84, 0.15);
+            }
+
+            .announcements .filter-buttons button.active {
+                background-color: #198754;
+                border-color: #198754;
+                color: white;
+                box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+            }
+
+    /* MOBILE RESPONSIVENESS */
+    @@media (max-width: 768px) {
+        .announcement-banner {
+            padding: 100px 15px 80px 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .announcements h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .announcements .announcement-container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+
+    /* CARDS CONTAINER */
+    .announcements .announcement-container {
+        max-width: 1200px;
+        margin: 0 auto 3rem auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    /* ANNOUNCEMENT CARD */
+    .announcements .announcement-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid #f1f5f9;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .announcements .announcement-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 35px rgba(25, 135, 84, 0.2);
+            border-color: #e0ece1;
+        }
+
+    .announcements .image-placeholder {
+        height: 220px;
+        background-color: #e2e8f0;
+        width: 100%;
+    }
+
+    /* CARD CONTENT OG DATE */
+    .announcements .card-content {
+        padding: 45px 25px 25px 25px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .announcements .date {
+        position: absolute;
+        top: 185px;
+        left: 20px;
+        background: #198754;
+        color: white;
+        width: 65px;
+        height: 65px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        border: 3px solid white;
+        z-index: 2;
+        font-weight: 800;
+        font-size: 1.1rem;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    .announcements .card-content h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+
+    .announcements .card-content p {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex-grow: 1;
+    }
+
+    /* VIEW ALL BUTTON */
+    .announcements .view-all-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+    }
+
+    .announcements .view-all-btn {
+        background-color: transparent;
+        color: #198754;
+        border: 2px solid #198754;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .announcements .view-all-btn:hover {
+            background-color: #198754;
+            color: white;
+            box-shadow: 0 6px 15px rgba(25, 135, 84, 0.2);
+        }
+
+    /* RESPONSIVE */
+    @@media (max-width: 992px) {
+        .announcements .announcement-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .announcements h1 {
+            font-size: 2rem;
+        }
+
+        .announcements .filter-buttons {
+            gap: 10px;
+        }
+
+            .announcements .filter-buttons button {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+    }
+
+    @@media (max-width: 576px) {
+        .announcements .announcement-container {
+            grid-template-columns: 1fr;
+        }
+
+        .announcements h1 {
+            font-size: 1.75rem;
+        }
+
+        .announcements .view-all-container {
+            justify-content: center;
+        }
+    }
+</style>

@@ -1,0 +1,489 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<div class="hero-section d-flex align-items-center text-white">
+    <div class="container text-center">
+        <h5>WELCOME TO</h5>
+        <h1 class="display-4 fw-bold">
+            BARANGAY <span class="text-success">IBO</span>
+        </h1>
+        <p>Malalag, Davao del Sur</p>
+
+        <a href="/Contact" class="btn btn-outline-light me-2">Contact Us</a>
+        <a href="/Account/Login" class="btn btn-success">Login Now</a>
+    </div>
+</div>
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+<!-- RECENT ANNOUNCEMENTS-->
+<section class="home-announcements-section">
+    <div class="container text-center">
+        <div class="section-badge">
+            <i class="bi bi-bell"></i> LATEST UPDATES
+        </div>
+        <h2 class="section-title">Recent Announcements</h2>
+
+        <div class="row position-relative mt-5 align-items-stretch">
+           
+            <!-- LEFT ARROW -->
+            <button class="nav-arrow left-arrow d-none d-md-flex"><i class="bi bi-chevron-left"></i></button>
+
+            <!-- CARD 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="announcement-card" style="text-align: left;">
+                    <div class="image-placeholder"></div>
+                    <div class="card-content">
+                        <h3>ANNOUCEMENT 1</h3>
+                        <p>BANTAYG IBAGSAK MI NIMO SER</p>
+                        <span class="date">12 OCT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="announcement-card" style="text-align: left;">
+                    <div class="image-placeholder"></div>
+                    <div class="card-content">
+                        <h3>ANNOUCEMENT 2</h3>
+                        <p>BANTAYG IBAGSAK MI NIMO SER</p>
+                        <span class="date">15 OCT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="announcement-card" style="text-align: left;">
+                    <div class="image-placeholder"></div>
+                    <div class="card-content">
+                        <h3>ANNOUCEMENT 3</h3>
+                        <p>BANTAYG IBAGSAK MI NIMO SER</p>
+                        <span class="date">18 OCT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT ARROW -->
+            <button class="nav-arrow right-arrow d-none d-md-flex"><i class="bi bi-chevron-right"></i></button>
+        </div>
+
+        <div class="mt-4">
+            <a href="/Announcements" class="btn btn-success view-all-btn">View All Announcements</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- QUICK SERVICES -->
+<section class="quick-services-section">
+    <div class="container text-center">
+        <div class="section-badge">
+            <i class="bi bi-grid"></i> OUR SERVICES
+        </div>
+        <h2 class="section-title">Quick Access</h2>
+        <div class="services-grid">
+            <a href="/Issuance" class="service-card">
+                <div class="service-icon-wrap">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H14.82C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3ZM19 19H5V5H7V7H17V5H19V19ZM16 11L14.59 9.59L10 14.17L7.41 11.59L6 13L10 17L16 11Z"/></svg>
+                </div>
+                <span class="service-label">Issuances</span>
+                <span class="service-sublabel">Clearance, Residency & more</span>
+            </a>
+            <a href="/Announcements" class="service-card">
+                <div class="service-icon-wrap">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                </div>
+                <span class="service-label">Announcements</span>
+                <span class="service-sublabel">Latest barangay news</span>
+            </a>
+            <a href="/Officials" class="service-card">
+                <div class="service-icon-wrap">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <span class="service-label">Officials</span>
+                <span class="service-sublabel">Meet your leaders</span>
+            </a>
+            <a href="/Contact" class="service-card">
+                <div class="service-icon-wrap">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </div>
+                <span class="service-label">Contact</span>
+                <span class="service-sublabel">Get in touch with us</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="home-footer">
+    <div class="container">
+        <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between py-5">
+            <!-- LEFT LOGO BOX -->
+            <div class="mb-5 mb-lg-0" style="flex: 0 0 20%;">
+                <img src="/images/malalaglogo.png" alt="Barangay Logo" class="footer-logo mx-auto d-block" style="max-width: 100%; height: 120px; object-fit: contain; transform: scale(1.5);" />
+            </div>
+
+            <!-- LINKS COLUMNS -->
+            <div class="mb-4 mb-lg-0" style="flex: 1 1 auto; max-width: 600px;">
+                <div class="row text-start text-md-left">
+                    <div class="col-4 mb-4 mb-sm-0">
+                        <h6 class="footer-heading">GOV LINKS</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">LINKS</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-4 mb-4 mb-sm-0">
+                        <h6 class="footer-heading">QUICK LINKS</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">LINKS</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-4">
+                        <h6 class="footer-heading">CONTACT</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="#">Emergency</a></li>
+                            <li><a href="#">Feedback</a></li>
+                            <li><a href="#">Directory</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT LOGO BOX -->
+            <div class="mt-3 mt-lg-0" style="flex: 0 0 20%;">
+                <img src="/images/logo.png" alt="Barangay Logo" class="footer-logo mx-auto d-block" style="max-width: 100%; height: 120px; object-fit: contain;" />
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<style>
+
+     /* STATS STRIP */
+    .stats-strip {
+        background: #198754;
+        padding: 2.5rem 0;
+    }
+
+    .stats-grid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 3.5rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: rgba(255,255,255,0.8);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-divider {
+        width: 1px;
+        height: 60px;
+        background: rgba(255,255,255,0.3);
+    }
+
+    /* QUICK SERVICES */
+    .quick-services-section {
+        background-color: #ffffff;
+        padding: 90px 0;
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        max-width: 900px;
+        margin: 3rem auto 0;
+    }
+
+    .service-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 16px;
+        padding: 2.5rem 1.5rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        gap: 0.75rem;
+    }
+
+    .service-card:hover {
+        background: #198754;
+        border-color: #198754;
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(25, 135, 84, 0.25);
+    }
+
+    .service-card:hover .service-icon-wrap,
+    .service-card:hover .service-label,
+    .service-card:hover .service-sublabel {
+        color: #ffffff;
+    }
+
+    .service-icon-wrap {
+        color: #198754;
+        transition: color 0.3s;
+    }
+
+    .service-label {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #212529;
+        transition: color 0.3s;
+    }
+
+    .service-sublabel {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-align: center;
+        transition: color 0.3s;
+    }
+
+     /* HOME ANNOUNCEMENTS SECTION */
+    .home-announcements-section {
+        background-color: #f3f8ff;
+        padding: 90px 0;
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .section-badge {
+        color: #198754;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .section-badge i {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-weight: 900;
+        color: #111827;
+        font-size: 2.8rem;
+        margin-bottom: 3rem;
+        letter-spacing: -0.5px;
+    }
+
+    .announcement-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid #f1f5f9;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .announcement-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 15px 35px rgba(25, 135, 84, 0.2);
+        border-color: #e0ece1;
+    }
+
+    .image-placeholder {
+        height: 220px;
+        background-color: #e2e8f0;
+        width: 100%;
+    }
+
+    .card-content {
+        padding: 45px 25px 25px 25px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .date {
+        position: absolute;
+        top: 185px;
+        left: 20px;
+        background: #198754;
+        color: white;
+        width: 65px;
+        height: 65px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        border: 3px solid white;
+        z-index: 2;
+        font-weight: 800;
+        font-size: 1.1rem;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    .card-content h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+
+    .card-content p {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex-grow: 1;
+    }
+
+    .nav-arrow {
+        position: absolute;
+        top: 45%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4b5563;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        z-index: 10;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .nav-arrow:hover {
+        background: #f9fafb;
+        color: #111827;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    }
+
+    .left-arrow { left: -20px; }
+    .right-arrow { right: -20px; }
+
+    .view-all-btn {
+        background-color: #198754;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        margin-top: 25px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
+    }
+
+    .view-all-btn:hover {
+        background-color: #146c43;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(25, 135, 84, 0.4);
+    }
+
+
+    /* FOOTER */
+    .home-footer {
+        background-color: #f3f4f6;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        color: #4b5563;
+    }
+
+    .placeholder-logo-box {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        max-width: 200px;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        border: 1px solid #e5e7eb;
+    }
+
+    .footer-heading {
+        font-weight: 800;
+        color: #374151;
+        margin-bottom: 20px;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        color: #6b7280;
+        text-decoration: none;
+        font-size: 0.8rem;
+        transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+        color: #111827;
+    }
+
+    .footer-bottom {
+        border-top: 1px solid #e5e7eb !important;
+    }
+
+    .footer-bottom-links a {
+        color: #6b7280;
+        text-decoration: none;
+        margin-left: 25px;
+        transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover {
+        color: #111827;
+    }
+</style>

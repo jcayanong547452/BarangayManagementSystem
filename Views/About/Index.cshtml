@@ -1,0 +1,538 @@
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<style>
+    .about-page {
+        background: var(--bg);
+        min-height: 100vh;
+        padding: 0 0 64px;
+    }
+
+    /* Banner */
+    .about-banner {
+    background-image: url('/images/hall.jpg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+   .about-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 80, 45, 0.72);
+}
+
+.about-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+    .banner-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.12);
+        color: #a8d9b8;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 5px 18px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.18);
+        margin-bottom: 16px;
+    }
+
+    .about-banner h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: #fff;
+        margin: 0 0 10px;
+        letter-spacing: -0.5px;
+    }
+
+    .about-banner p {
+        color: rgba(255,255,255,0.68);
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    /* Wrap */
+    .about-wrap {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    /* Stats Row */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 40px 0 32px;
+    }
+
+    @@media (max-width: 750px) {
+        .stats-row { grid-template-columns: repeat(2, 1fr); }
+        .about-grid { grid-template-columns: 1fr !important; }
+        .values-grid { grid-template-columns: 1fr !important; }
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #d8e9dc;
+        border-radius: 16px;
+        padding: 24px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #1a5c38, #4db87a);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(26,92,56,0.10);
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1a5c38;
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .stat-label {
+        font-size: 0.78rem;
+        color: #6b7c6f;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* About Grid */
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .about-card {
+        background: #fff;
+        border: 1px solid #d8e9dc;
+        border-radius: 18px;
+        padding: 32px 28px;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .about-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(26,92,56,0.10);
+    }
+
+    .about-card-icon {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #e6f3eb, #d0eada);
+        border: 1.5px solid #b8d9c2;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+    }
+
+    .about-card-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: #1a5c38;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .about-card-label {
+        font-size: 0.67rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #2d8653;
+        margin-bottom: 8px;
+    }
+
+    .about-card h2 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #1a2e22;
+        margin: 0 0 14px;
+    }
+
+    .about-card p {
+        font-size: 0.89rem;
+        color: #6b7c6f;
+        line-height: 1.75;
+        margin: 0;
+    }
+
+    /* History Card */
+    .history-card {
+         background: linear-gradient(135deg, #1a5c38 0%, #2d8653 50%, #3aa366 100%);
+    border-radius: 18px;
+    padding: 36px 36px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+    align-items: center;
+    }
+
+    .history-card::before {
+       display: none;
+    }
+
+    .history-card > * { position: relative; z-index: 1; }
+
+    .history-left h2 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fff;
+        margin: 0 0 6px;
+        line-height: 1.1;
+    }
+
+    .history-left span {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #a8d9b8;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .history-right p {
+        font-size: 0.91rem;
+        color: rgba(255,255,255,0.78);
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* Values */
+    .values-section {
+        margin-bottom: 28px;
+    }
+
+    .values-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .values-header .section-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: #2d8653;
+        margin-bottom: 8px;
+    }
+
+    .values-header h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1a2e22;
+        margin: 0;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .value-card {
+        background: #fff;
+        border: 1px solid #d8e9dc;
+        border-radius: 16px;
+        padding: 24px 20px;
+        text-align: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .value-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(26,92,56,0.10);
+    }
+
+    .value-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #e6f3eb, #d0eada);
+        border: 1px solid #b8d9c2;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+    }
+
+    .value-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: #1a5c38;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .value-title {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #1a2e22;
+        margin-bottom: 8px;
+    }
+
+    .value-desc {
+        font-size: 0.82rem;
+        color: #6b7c6f;
+        line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta-box {
+        background: #fff;
+        border: 1px solid #d8e9dc;
+        border-radius: 18px;
+        padding: 36px 32px;
+        text-align: center;
+    }
+
+    .cta-box h2 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #1a2e22;
+        margin: 0 0 10px;
+    }
+
+    .cta-box p {
+        font-size: 0.9rem;
+        color: #6b7c6f;
+        margin: 0 0 24px;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary {
+        background: #1a5c38;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.18s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+        background: #145030;
+        color: #fff;
+        text-decoration: none;
+        transform: scale(1.02);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: #1a5c38;
+        border: 1.5px solid #1a5c38;
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.18s, transform 0.15s;
+    }
+
+    .btn-outline:hover {
+        background: #e6f3eb;
+        color: #1a5c38;
+        text-decoration: none;
+        transform: scale(1.02);
+    }  
+ :root {
+    --primary: #1f6f4a;
+    --primary-hover: #185c3d;
+    --primary-soft: #e8f3ee;
+
+    --secondary: #3aa76d;
+
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --border: #dbe7df;
+
+    --text-primary: #1c2b22;
+    --text-secondary: #5f6f65;
+    --text-muted: #8ca096;
+
+    --accent-danger: #e85d5d;
+}
+</style>
+
+<div class="about-page">
+
+    <!-- Banner -->
+    <div class="about-banner">
+        <h1>About Barangay Ibo</h1>
+        <p>Malalag, Davao del Sur — Serving our community with integrity and dedication.</p>
+    </div>
+
+    <div class="about-wrap">
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number">5,000+</div>
+                <div class="stat-label">Residents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Sitios</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Services</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Tanod Patrol</div>
+            </div>
+        </div>
+
+        <!-- History Card -->
+        <div class="history-card">
+            <div class="history-left">
+                <span>Established</span>
+                <h2>Barangay<br>Ibo</h2>
+                <span>Malalag, Davao del Sur</span>
+            </div>
+            <div class="history-right">
+                <p>
+                    Barangay Ibo is one of the barangays of the Municipality of Malalag in the province of Davao del Sur. 
+                    Located in the southern part of Mindanao, Barangay Ibo is home to a resilient and vibrant community 
+                    that continues to grow through the years. The barangay is committed to delivering accessible public 
+                    services, maintaining peace and order, and fostering sustainable community development for all its residents.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-card-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                </div>
+                <div class="about-card-label">Our Mission</div>
+                <h2>What We Do</h2>
+                <p>To provide efficient, transparent, and accessible barangay services that uphold the rights and welfare of every resident of Barangay Ibo, foster community participation, and promote sustainable development through good governance.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div class="about-card-label">Our Vision</div>
+                <h2>What We Strive For</h2>
+                <p>A peaceful, progressive, and self-reliant Barangay Ibo where every resident enjoys a high quality of life, supported by a responsive and accountable local government that serves with honesty, dedication, and compassion.</p>
+            </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="values-section">
+            <div class="values-header">
+                <div class="section-label">What Guides Us</div>
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="value-title">Integrity</div>
+                    <div class="value-desc">We uphold honesty and transparency in all barangay operations and public service.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="value-title">Community</div>
+                    <div class="value-desc">We foster unity and active participation among all residents of Barangay Ibo.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="value-title">Excellence</div>
+                    <div class="value-desc">We are committed to delivering the highest quality of service to our constituents.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    </div>
+                    <div class="value-title">Service</div>
+                    <div class="value-desc">We put the needs of our residents first in every decision and action we take.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <div class="value-title">Accountability</div>
+                    <div class="value-desc">We are responsible stewards of public resources and answer to our community.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </div>
+                    <div class="value-title">Transparency</div>
+                    <div class="value-desc">We keep our residents informed and involved in barangay governance and programs.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-box">
+            <h2>Ready to connect with Barangay Ibo?</h2>
+            <p>Request a certificate, reach out to our office, or learn more about our officials and services.</p>
+            <div class="cta-buttons">
+                <a href="/Issuance" class="btn-primary">Request a Certificate</a>
+                <a href="/Contact" class="btn-outline">Contact Us</a>
+                <a href="/Officials" class="btn-outline">Meet the Officials</a>
+            </div>
+        </div>
+
+    </div>
+</div>

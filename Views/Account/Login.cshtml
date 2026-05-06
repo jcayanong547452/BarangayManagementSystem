@@ -1,0 +1,107 @@
+﻿@{
+    Layout = null;
+
+    var isAdmin = ViewBag.Mode == "Admin";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+            }
+
+            .login-title,
+            .login-title * {
+                text-decoration: none !important;
+                border-bottom: none !important;
+                box-shadow: none !important;
+            }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <div class="container-fluid vh-100 p-0 m-0">
+        <div class="row h-100 g-0 m-0">
+
+            <!-- LEFT SIDE NI (GREEN) -->
+            <div class="col-md-5 d-none d-md-flex login-left align-items-center justify-content-center">
+                <img src="/images/logo.png" class="img-fluid" style="max-width: 200px;" />
+            </div>
+
+            <!-- RIGHT SIDE ITU (FORM) -->
+            <div class="col-md-7 d-flex align-items-center justify-content-center bg-white">
+                <div class="login-form w-75">
+
+                    <h2 class="mb-4 login-title text-success fw-bold">
+                        <span>|</span>
+
+                        @if (isAdmin)
+                        {
+                            <span>Administrator Access</span>
+                        }
+                        else
+                        {
+                            <span>Residents Access</span>
+                        }
+                    </h2>
+
+                    <form>
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" class="form-control" placeholder="Your Email" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password" class="form-control" placeholder="Your Password" />
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <input type="checkbox" /> Remember me
+                            </div>
+
+                            <a href="/Account/AdminLogin" class="text-success">
+                                Administrator Login
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">
+                            Login
+                        </button>
+
+                        <div class="text-center mt-3">
+                            Don't have an account?
+                            <a href="#" class="text-success">Register here</a>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            OR
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="/" class="text-success">Back to Homepage</a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

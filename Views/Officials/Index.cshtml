@@ -1,0 +1,312 @@
+@{
+    ViewData["Title"] = "Barangay Officials";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    /* HERO */
+    .officials-hero {
+        background-color: #198754;
+        background-image: url('/images/barangay.jpg');
+        background-size: cover;
+        background-position: center;
+        background-blend-mode: multiply;
+        padding: 140px 20px 120px 20px;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .officials-hero-title {
+        text-align: center;
+        font-size: 4rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: white;
+        text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* CARD */
+    .official-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 40px 20px 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid #f1f5f9;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .official-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #198754, #28a745);
+            transition: height 0.3s ease;
+        }
+
+        .official-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: #e2e8f0;
+        }
+
+            .official-card:hover::before {
+                height: 8px;
+            }
+
+    /* IMAGE */
+    .img-wrapper {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        transition: transform 0.4s ease;
+    }
+
+    .official-card:hover .img-wrapper {
+        transform: scale(1.05);
+    }
+
+    .img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* TEXT */
+    .official-name {
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 5px;
+        font-size: 1.15rem;
+    }
+
+    .position-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #198754;
+        margin-bottom: 20px;
+    }
+
+    .contact-info {
+        font-size: 0.85rem;
+        color: #64748b;
+        border-top: 1px dashed #e2e8f0;
+        padding-top: 15px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .contact-info i {
+            color: #198754;
+        }
+
+    /* MOBILE RESPONSIVENESS */
+    @@media (max-width: 768px) {
+        .officials-hero {
+            padding: 100px 15px 80px 15px;
+        }
+        
+        .officials-hero-title {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .official-card {
+            padding: 30px 15px 20px;
+        }
+    }
+</style>
+
+<!-- HERO -->
+<div class="officials-hero text-white text-center">
+    <div class="container">
+        <h1 class="officials-hero-title">BARANGAY OFFICIALS</h1>
+
+        <p class="mx-auto fw-bold mt-4" style="max-width:650px; opacity:0.9; font-size:1.1rem;">
+            Meet the dedicated men and women serving our community. Committed to transparency, progress, and public service.
+        </p>
+    </div>
+</div>
+
+<!-- OFFICIALS GRID -->
+<section class="py-5" style="background-color: #f8fafc;">
+    <div class="container text-center py-4">
+
+        <h2 class="fw-bold mb-5" style="color:#0f172a; letter-spacing:-0.5px;">The Barangay Council</h2>
+
+        <!-- KAPITAN -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/captain.jpg" alt="Official Photo"></div>
+                    <h5 class="official-name">Mercy Ann</h5>
+                    <p class="position-title">MASTER</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> NUMBER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARANGAY KAGAWADS -->
+        <div class="row g-4 justify-content-center mb-5">
+            <!-- KAGAWAD 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad1.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD1</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KAGAWAD 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad2.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD2</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KAGAWAD 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad3.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD3</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KAGAWAD 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad4.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD4</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KAGAWAD 5 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad5.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD5</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KAGAWAD 6 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad6.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD6</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KAGAWAD 7 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad7.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD7</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KAGAWAD 8 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/gawad1.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">GAWAD8</h6>
+                    <p class="position-title">BARANGAY KAGAWAD</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="fw-bold mb-4 mt-5" style="color:#0f172a; letter-spacing:-0.5px;">Appointed Officials</h3>
+
+        <!-- SECRETARY  TREASURER -->
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/jaril.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">JARIL</h6>
+                    <p class="position-title">BARANGAY SECRETARY</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="official-card">
+                    <div class="img-wrapper"><img src="/images/ako.jpg" alt="Official Photo"></div>
+                    <h6 class="official-name">AKO</h6>
+                    <p class="position-title">BARANGAY TREASURER</p>
+                    <div class="contact-info">
+                        <div><i class="bi bi-telephone-fill"></i> PHONE NUMBER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+

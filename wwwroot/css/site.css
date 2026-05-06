@@ -1,0 +1,105 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+    }
+
+    body {
+    margin: 0;
+    padding-top: 60px;
+    }
+
+
+    .btn:focus,
+    .btn:active:focus,
+    .btn-link.nav-link:focus,
+    .form-control:focus,
+    .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    }
+
+    .form-floating > .form-control-plaintext::placeholder,
+    .form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+    }
+
+    .form-floating > .form-control-plaintext:focus::placeholder,
+    .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+    }
+
+    .hero-section {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('/images/barangay.jpg');
+    background-size: cover;
+    background-position: center;        
+    }
+
+
+    .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    }
+
+    .brand-text strong {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .brand-text small {
+        font-size: 10px;
+        opacity: 0.85;
+    }
+
+
+    .navbar-nav .nav-link {
+    position: relative;
+    transition: 0.3s ease;
+    }
+
+    .navbar-nav .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0%;
+        height: 2px;
+        background: white;
+        transition: 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+        width: 100%;
+    }
+
+    .navbar-nav .nav-link:hover {
+        opacity: 0.9;
+    }
+
+    .navbar-nav .nav-link.active {
+        font-weight: 600;
+    }
+
+
+    .navbar-nav {
+    gap: 20px;
+    }
+
+
+    .login-page {
+    overflow-x: hidden;
+    }
+
+    .login-left {
+    background: linear-gradient(135deg, #1f7a3a, #28a745);
+    height: 100vh;
+    }
